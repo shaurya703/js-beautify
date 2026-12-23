@@ -6407,6 +6407,20 @@ exports.test_data = {
         { unchanged: 'switch (a) {\n    case /foo\\\\//:\n        b\n}' },
         { unchanged: 'if (a) /foo\\\\//\nelse /foo\\\\//;' },
 
+        {
+          comment: 'a regex literal may follow these keywords',
+          unchanged: 'if (await /^a b$/.test(s)) {}'
+        },
+        { unchanged: 'x = void /a b/;' },
+        { unchanged: 'delete /a b/.lastIndex;' },
+        { unchanged: 'x = a instanceof /a b/.constructor;' },
+        { unchanged: 'class A extends /a b/.constructor {}' },
+        { unchanged: 'export default /a b/;' },
+        { input: 'x = a.default/b/c;', output: 'x = a.default / b / c;' },
+        { comment: 'property names are not keywords', input: 'x = a.await/b/c;', output: 'x = a.await / b / c;' },
+        { input: 'x = a.void/b/c;', output: 'x = a.void / b / c;' },
+        { input: 'x = a?.delete/b/c;', output: 'x = a?.delete / b / c;' },
+
         { unchanged: 'if (foo) /regex/.test();' },
         { unchanged: "for (index in [1, 2, 3]) /^test$/i.test(s)" },
 
